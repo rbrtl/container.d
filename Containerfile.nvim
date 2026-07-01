@@ -1,0 +1,11 @@
+FROM alpine:latest
+
+RUN apk add git lazygit fzf curl neovim neovim-doc ripgrep alpine-sdk --update
+
+WORKDIR /root
+
+RUN git clone https://github.com/LazyVim/starter.git ~/.config/nvim
+
+RUN cd ~/.config/nvim; nvim -c '+Lazy install' +q
+
+ENTRYPOINT ["nvim"]
