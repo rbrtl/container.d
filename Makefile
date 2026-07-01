@@ -10,14 +10,14 @@ build:
 	@for cf in $(CONTAINERFILES); do \
 		app=$${cf#Containerfile.}; \
 		echo "== Building $$app"; \
-		$(CRUN) build -t $$app:latest -f $$cf $$(mktemp -d) || exit 1; \
+		$(CRUN) build -t $$app:latest -f $$cf context/$$app || exit 1; \
 	done
 
+R ?= latest
 release:
-	RELEASE ?= 0.1.0
 	@git fetch
 	@git checkout develop
-	git checkout -b release/
+	git checkout -b release/$R
 
 changes:
 	$(CRUN) run -it -v $(HOME)/.ssh:/root/.ssh -v $(SRCDIR):$(DEVDIR) -w $(DEVDIR) nvim
