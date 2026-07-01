@@ -4,7 +4,7 @@ APPS              := $(notdir $(CONTAINERFILES:Containerfile.%=%))
 SRCDIR             = $(CURDIR)
 DEVDIR             = /workspace
 
-.PHONY: changes build alias clean-images
+.PHONY: changes build release alias clean-images
 
 build:
 	@for cf in $(CONTAINERFILES); do \
@@ -12,6 +12,12 @@ build:
 		echo "== Building $$app"; \
 		$(CRUN) build -t $$app:latest -f $$cf $$(mktemp -d) || exit 1; \
 	done
+
+release:
+	RELEASE ?= 0.1.0
+	@git fetch
+	@git checkout develop
+	git checkout -b release/
 
 changes:
 	$(CRUN) run -it -v $(HOME)/.ssh:/root/.ssh -v $(SRCDIR):$(DEVDIR) -w $(DEVDIR) nvim
