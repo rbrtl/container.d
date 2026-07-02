@@ -6,7 +6,7 @@ WORKDIR /root
 
 RUN git clone https://github.com/LazyVim/starter.git ~/.config/nvim
 
-RUN cd ~/.config/nvim; nvim -c '+Lazy! sync' '+TSUpdateSync' +qa
+RUN cd ~/.config/nvim; nvim -c '+Lazy! sync' '+Lazy install' '+TSUpdateSync' +qa
 
 ENTRYPOINT ["nvim"]
 
