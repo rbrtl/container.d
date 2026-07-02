@@ -14,7 +14,7 @@ build:
 	done
 
 changes:
-	$(CRUN) run -it -v $(HOME)/.ssh:/root/.ssh -v $(SRCDIR):$(DEVDIR) -w $(DEVDIR) nvim
+	$(CRUN) run -it -v $(HOME)/.ssh:/root/.ssh -v $(SRCDIR):$(DEVDIR) -w $(DEVDIR) nvim 
 	@git add -A
 	git commit
 
