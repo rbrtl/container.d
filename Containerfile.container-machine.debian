@@ -1,10 +1,10 @@
-FROM debian:stable
+FROM debian:stable AS machine
 
 ENV container container
 
 RUN apt-get update && \
     apt-get install -y \
-    dbus systemd openssh-server net-tools iproute2 iputils-ping curl wget vim-tiny man sudo && \
+    dbus systemd openssh-server net-tools iproute2 iputils-ping curl wget vim-tiny man sudo containerd && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
@@ -23,3 +23,10 @@ RUN systemctl disable \
 
 RUN sed -i -e 's/^AcceptEnv LANG LC_\*$/#AcceptEnv LANG LC_*/' /etc/ssh/sshd_config
 
+
+#    Kubernetes node    #
+
+FROM machine AS kube
+
+RUN apt-get install -y \
+    kubernetes-cli
